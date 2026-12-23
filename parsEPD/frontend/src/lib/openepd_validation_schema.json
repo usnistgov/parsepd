@@ -1,133 +1,125 @@
 {
 	"type": "object",
-	"additionalProperties": false,
+	"additionalProperties": true,
 	"properties": {
-		"id": { "type": "string" },
-		"doctype": { "type": "string", "default": "OpenEPD" },
-		"openepd_version": { "type": "string", "default": "0.1" },
+		"id": { "type": ["string", "null"] },
+		"doctype": { "type": ["string", "null"], "defaultValue": "openEPD" },
+		"openepd_version": { "type": ["string", "null"], "defaultValue": "0.1" },
 		"version": { "type": ["number", "string", "null"] },
-		"language": { "type": "string", "default": "en" },
-		"private": { "type": ["boolean", "string"] },
-		"declaration_url": { "type": "string" },
-		"lca_discussion": { "type": "string" },
-		"program_operator_doc_id": { "type": "string" },
-		"program_operator_version": { "type": ["string", "number"] },
-		"third_party_verification_url": { "type": "string" },
-		"third_party_verifier_email": { "type": "string" },
-		"epd_developer_email": { "type": "string" },
-		"date_of_issue": { "type": "string" },
-		"valid_until": { "type": "string" },
+		"language": { "type": ["string", "null"], "defaultValue": "en" },
+		"private": { "type": ["boolean", "string", "null"] },
+		"declaration_url": { "type": ["string", "null"] },
+		"lca_discussion": { "type": ["string", "null"] },
+		"program_operator_doc_id": { "type": ["string", "null"] },
+		"program_operator_version": { "type": ["string", "number", "null"] },
+		"third_party_verification_url": { "type": ["string", "null"] },
+		"third_party_verifier_email": { "type": ["string", "null"] },
+		"epd_developer_email": { "type": ["string", "null"] },
+		"date_of_issue": { "type": ["string", "null"] },
+		"valid_until": { "type": ["string", "null"] },
 		"declared_unit": {
 			"type": "object",
-			"properties": { "qty": { "type": ["number", "string", "null"] }, "unit": { "type": "string" } }
+			"properties": { "qty": { "type": ["number", "null"] }, "unit": { "type": ["string", "null"] } }
 		},
 		"kg_per_declared_unit": {
 			"type": "object",
-			"properties": { "qty": { "type": ["number", "string", "null"] }, "unit": { "type": "string" } }
+			"properties": { "qty": { "type": ["number", "null"] }, "unit": { "type": ["string", "null"] } }
 		},
 		"kg_C_per_declared_unit": {
 			"type": "object",
-			"properties": { "qty": { "type": ["number", "string", "null"] }, "unit": { "type": "string" } }
+			"properties": { "qty": { "type": ["number", "null"] }, "unit": { "type": ["string", "null"] } }
 		},
-		"product_name": { "type": "string" },
-		"product_sku": { "type": "string" },
-		"product_description": { "type": "string" },
-		"product_image_small": { "type": "string" },
-		"product_image": { "type": "string" },
+		"product_name": { "type": ["string", "null"] },
+		"product_sku": { "type": ["string", "null"] },
+		"product_description": { "type": ["string", "null"] },
+		"product_image_small": { "type": ["string", "null"] },
+		"product_image": { "type": ["string", "null"] },
 		"product_service_life_years": { "type": ["number", "string", "null"] },
 		"product_classes": {
 			"type": "object",
 			"properties": {
-				"masterformat": { "type": "string" },
-				"UNSPSC": { "type": "array", "items": { "type": "string" } },
-				"NAPCS": { "type": "string" },
-				"EC3": { "type": "string" },
-				"io.cqd.ec3": { "type": "string" },
-				"CN": { "type": "string" },
-				"oekobau.dat": { "type": "string" },
-				"INIES": { "type": "string" }
+				"masterformat": { "type": ["string", "null"] },
+				"UNSPSC": { "type": "array", "items": { "type": ["string", "null"] } },
+				"NAPCS": { "type": ["string", "null"] },
+				"EC3": { "type": ["string", "null"] },
+				"io.cqd.ec3": { "type": ["string", "null"] }
 			}
 		},
-		"applicable_in": { "type": "array", "items": { "type": "string" } },
-		"product_usage_description": { "type": "string" },
-		"product_usage_image": { "type": "string" },
-		"manufacturing_description": { "type": "string" },
-		"manufacturing_image": { "type": "string" },
+		"applicable_in": { "type": "array", "items": { "type": ["string", "null"] } },
+		"product_usage_description": { "type": ["string", "null"] },
+		"product_usage_image": { "type": ["string", "null"] },
+		"manufacturing_description": { "type": ["string", "null"] },
+		"manufacturing_image": { "type": ["string", "null"] },
 		"ec3": {
 			"type": "object",
 			"properties": {
 				"gwp_uncertainty_adjusted_a1a2a3_traci21": { "type": ["number", "string", "null"] },
 				"gwp_uncertainty_adjusted_a1a2a3_ar5": { "type": ["number", "string", "null"] },
-				"category": { "type": "string" },
-				"manufacturer_specific": { "type": ["boolean", "string"] },
-				"plant_specific": { "type": ["boolean", "string"] },
-				"product_specific": { "type": ["boolean", "string"] },
-				"batch_specific": { "type": ["boolean", "string"] },
+				"category": { "type": ["string", "null"] },
+				"manufacturer_specific": { "type": ["boolean", "string", "null"] },
+				"plant_specific": { "type": ["boolean", "string", "null"] },
+				"product_specific": { "type": ["boolean", "string", "null"] },
+				"batch_specific": { "type": ["boolean", "string", "null"] },
 				"supply_chain_specificity": { "type": ["number", "string", "null"] }
 			}
 		},
-		"ref": { "type": "string" },
+		"ref": { "type": ["string", "null"] },
 		"manufacturer": {
 			"type": "object",
-			"properties": { "web_domain": { "type": "string" } },
-			"required": ["web_domain"]
+			"properties": { "web_domain": { "type": ["string", "null"] } }
 		},
 		"plants": {
 			"type": "array",
 			"items": {
 				"type": "object",
-				"properties": { "id": { "type": "string" }, "name": { "type": "string" } },
-				"required": ["id", "name"]
+				"properties": { "id": { "type": ["string", "null"] }, "name": { "type": ["string", "null"] } }
 			}
 		},
 		"program_operator": {
 			"type": "object",
 			"properties": {
-				"web_domain": { "type": "string" },
-				"alt_ids": { "type": "object", "properties": { "wbcsd": { "type": "string" } } },
-				"name": { "type": "string" },
-				"alt_names": { "type": "array", "items": { "type": "string" } },
-				"ref": { "type": "string" }
+				"web_domain": { "type": ["string", "null"] },
+				"alt_ids": { "type": "object", "properties": { "wbcsd": { "type": ["string", "null"] } } },
+				"name": { "type": ["string", "null"] },
+				"alt_names": { "type": "array", "items": { "type": ["string", "null"] } },
+				"ref": { "type": ["string", "null"] }
 			}
 		},
 		"third_party_verifier": {
 			"type": "object",
-			"properties": { "web_domain": { "type": "string" } },
-			"required": ["web_domain"]
+			"properties": { "web_domain": { "type": ["string", "null"] } }
 		},
 		"epd_developer": {
 			"type": "object",
-			"properties": { "web_domain": { "type": "string" } },
-			"required": ["web_domain"]
+			"properties": { "web_domain": { "type": ["string", "null"] } }
 		},
 		"pcr": {
 			"type": "object",
 			"properties": {
-				"id": { "type": "string" },
-				"issuer_doc_id": { "type": "string" },
-				"name": { "type": "string" },
-				"short_name": { "type": "string" },
-				"version": { "type": ["string", "number"] },
-				"date_of_issue": { "type": "string" },
-				"valid_until": { "type": "string" },
+				"id": { "type": ["string", "null"] },
+				"issuer_doc_id": { "type": ["string", "null"] },
+				"name": { "type": ["string", "null"] },
+				"short_name": { "type": ["string", "null"] },
+				"version": { "type": ["string", "number", "null"] },
+				"date_of_issue": { "type": ["string", "null"] },
+				"valid_until": { "type": ["string", "null"] },
 				"declared_units": { "type": "array", "items": { "type": "object" } },
-				"doc": { "type": "string" },
-				"status": { "type": "string" },
+				"doc": { "type": ["string", "null"] },
+				"status": { "type": ["string", "null"] },
 				"product_classes": {
 					"type": "object",
 					"properties": {
-						"masterformat": { "type": "string" },
-						"UNSPSC": { "type": "array", "items": { "type": "string" } },
-						"NAPCS": { "type": "string" },
-						"EC3": { "type": "string" },
-						"io.cqd.ec3": { "type": "string" },
-						"CN": { "type": "string" },
-						"oekobau.dat": { "type": "string" },
-						"INIES": { "type": "string" }
-					},
-					"required": ["masterformat", "UNSPSC", "NAPCS", "EC3", "io.cqd.ec3", "CN", "oekobau.dat", "INIES"]
+						"masterformat": { "type": ["string", "null"] },
+						"UNSPSC": { "type": "array", "items": { "type": ["string", "null"] } },
+						"NAPCS": { "type": ["string", "null"] },
+						"EC3": { "type": ["string", "null"] },
+						"io.cqd.ec3": { "type": ["string", "null"] },
+						"CN": { "type": ["string", "null"] },
+						"oekobau.dat": { "type": ["string", "null"] },
+						"INIES": { "type": ["string", "null"] }
+					}
 				},
-				"ref": { "type": "string" }
+				"ref": { "type": ["string", "null"] }
 			}
 		},
 		"compliance": {
@@ -135,26 +127,25 @@
 			"items": {
 				"type": "object",
 				"properties": {
-					"short_name": { "type": "string" },
-					"name": { "type": "string" },
-					"link": { "type": "string" },
-					"ref": { "type": "string" }
-				},
-				"required": ["short_name", "name", "link", "ref"]
+					"short_name": { "type": ["string", "null"] },
+					"name": { "type": ["string", "null"] },
+					"link": { "type": ["string", "null"] },
+					"ref": { "type": ["string", "null"] }
+				}
 			}
 		},
-		"attachments": { "type": "object", "properties": { "datasheet": { "type": "string" } }, "required": ["datasheet"] },
-		"alt_ids": { "type": "object", "properties": { "wbcsd": { "type": "string" } } },
+		"attachments": { "type": "object", "properties": { "datasheet": { "type": ["string", "null"] } } },
+		"alt_ids": { "type": "object", "properties": { "wbcsd": { "type": ["string", "null"] } } },
 		"includes": {
 			"type": "array",
 			"items": {
 				"type": "object",
 				"properties": {
-					"qty": { "type": ["number", "string", "null"] },
-					"link": { "type": "string" },
+					"qty": { "type": ["number", "null"] },
+					"link": { "type": ["string", "null"] },
 					"gwp_fraction": { "type": ["number", "string", "null"] },
-					"evidence_type": { "type": "string" },
-					"citation": { "type": "string" }
+					"evidence_type": { "type": ["string", "null"] },
+					"citation": { "type": ["string", "null"] }
 				}
 			}
 		},
@@ -171,9 +162,9 @@
 									"type": "object",
 									"properties": {
 										"mean": { "type": ["number", "string", "null"] },
-										"unit": { "type": "string" },
+										"unit": { "type": ["string", "null"] },
 										"rsd": { "type": ["number", "string", "null"] },
-										"dist": { "type": "string" }
+										"dist": { "type": ["string", "null"] }
 									}
 								}
 							}
@@ -185,9 +176,51 @@
 									"type": "object",
 									"properties": {
 										"mean": { "type": ["number", "string", "null"] },
-										"unit": { "type": "string" },
+										"unit": { "type": ["string", "null"] },
 										"rsd": { "type": ["number", "string", "null"] },
-										"dist": { "type": "string" }
+										"dist": { "type": ["string", "null"] }
+									}
+								}
+							}
+						},
+						"ap": {
+							"type": "object",
+							"properties": {
+								"A1A2A3": {
+									"type": "object",
+									"properties": {
+										"mean": { "type": ["number", "string", "null"] },
+										"unit": { "type": ["string", "null"] },
+										"rsd": { "type": ["number", "string", "null"] },
+										"dist": { "type": ["string", "null"] }
+									}
+								}
+							}
+						},
+						"ep": {
+							"type": "object",
+							"properties": {
+								"A1A2A3": {
+									"type": "object",
+									"properties": {
+										"mean": { "type": ["number", "string", "null"] },
+										"unit": { "type": ["string", "null"] },
+										"rsd": { "type": ["number", "string", "null"] },
+										"dist": { "type": ["string", "null"] }
+									}
+								}
+							}
+						},
+						"pocp": {
+							"type": "object",
+							"properties": {
+								"A1A2A3": {
+									"type": "object",
+									"properties": {
+										"mean": { "type": ["number", "string", "null"] },
+										"unit": { "type": ["string", "null"] },
+										"rsd": { "type": ["number", "string", "null"] },
+										"dist": { "type": ["string", "null"] }
 									}
 								}
 							}
@@ -206,9 +239,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -220,9 +253,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -234,9 +267,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -248,9 +281,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -262,9 +295,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -276,9 +309,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -290,9 +323,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -304,9 +337,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -318,9 +351,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -337,9 +370,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -351,9 +384,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -365,9 +398,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -379,9 +412,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -393,9 +426,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -407,9 +440,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -421,9 +454,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -435,9 +468,9 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
@@ -449,14 +482,15 @@
 							"type": "object",
 							"properties": {
 								"mean": { "type": ["number", "string", "null"] },
-								"unit": { "type": "string" },
+								"unit": { "type": ["string", "null"] },
 								"rsd": { "type": ["number", "string", "null"] },
-								"dist": { "type": "string" }
+								"dist": { "type": ["string", "null"] }
 							}
 						}
 					}
 				}
 			}
 		}
-	}
+	},
+	"required": ["doctype", "declared_unit", "kg_per_declared_unit", "product_name", "manufacturer"]
 }

@@ -13,7 +13,7 @@ const Header = () => {
 			<Text textStyle="lg" fontWeight="semibold">
 				parsEPD converts an EPD from PDF or HTML file to a standardized, machine-readable JSON format (openEPD) using a
 				large language model (LLM) for parsing and conversion. For details about the process, please see the{" "}
-				<Link href="/user-guide.html" target="_blank" color="#008080">
+				<Link href="/user-guide.html" color="#008080">
 					parsEPD User Guide
 				</Link>
 				.

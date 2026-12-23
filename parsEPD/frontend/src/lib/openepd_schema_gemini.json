@@ -1,0 +1,207 @@
+{
+	"type": "object",
+	"additionalProperties": false,
+	"$defs": {
+		"Qty": {
+			"type": "object",
+			"properties": {
+				"qty": { "type": ["number", "null"] },
+				"unit": { "type": ["string", "null"] }
+			}
+		},
+		"Org": {
+			"type": "object",
+			"properties": {
+				"web_domain": { "type": ["string", "null"] }
+			}
+		},
+		"ProductClasses": {
+			"type": "object",
+			"properties": {
+				"masterformat": { "type": ["string", "null"] },
+				"UNSPSC": { "type": "array", "maxItems": 2, "items": { "type": "string" } },
+				"NAPCS": { "type": ["string", "null"] },
+				"EC3": { "type": ["string", "null"] },
+				"io.cqd.ec3": { "type": ["string", "null"] },
+				"CN": { "type": ["string", "null"] },
+				"oekobau.dat": { "type": ["string", "null"] },
+				"INIES": { "type": ["string", "null"] }
+			}
+		},
+		"Indicator": {
+			"type": "object",
+			"properties": {
+				"mean": { "type": ["number", "null"] },
+				"unit": { "type": ["string", "null"] },
+				"rsd": { "type": ["number", "null"] },
+				"dist": { "type": ["string", "null"] }
+			}
+		},
+		"Metric": {
+			"type": "object",
+			"properties": {
+				"A1A2A3": { "$ref": "#/$defs/Indicator" }
+			}
+		}
+	},
+	"properties": {
+		"id": { "type": ["string", "number", "null"] },
+		"doctype": { "type": ["string", "null"] },
+		"openepd_version": { "type": ["string", "null"] },
+		"version": { "type": ["string", "null"] },
+		"language": { "type": ["string", "null"] },
+		"private": { "type": ["boolean", "null"] },
+		"declaration_url": { "type": ["string", "null"] },
+		"lca_discussion": { "type": ["string", "null"] },
+		"program_operator_doc_id": { "type": ["string", "null"] },
+		"program_operator_version": { "type": ["string", "null"] },
+		"third_party_verification_url": { "type": ["string", "null"] },
+		"third_party_verifier_email": { "type": ["string", "null"] },
+		"epd_developer_email": { "type": ["string", "null"] },
+		"date_of_issue": { "type": ["string", "null"] },
+		"valid_until": { "type": ["string", "null"] },
+		"declared_unit": { "$ref": "#/$defs/Qty" },
+		"kg_per_declared_unit": { "$ref": "#/$defs/Qty" },
+		"kg_C_per_declared_unit": { "$ref": "#/$defs/Qty" },
+		"product_name": { "type": "string" },
+		"product_sku": { "type": ["string", "null"] },
+		"product_description": { "type": ["string", "null"] },
+		"product_image_small": { "type": ["string", "null"] },
+		"product_image": { "type": ["string", "null"] },
+		"product_service_life_years": { "type": ["number", "null"] },
+		"product_classes": { "$ref": "#/$defs/ProductClasses" },
+		"applicable_in": { "type": "array", "maxItems": 2, "items": { "type": "string" } },
+		"product_usage_description": { "type": ["string", "null"] },
+		"product_usage_image": { "type": ["string", "null"] },
+		"manufacturing_description": { "type": ["string", "null"] },
+		"manufacturing_image": { "type": ["string", "null"] },
+		"ec3": {
+			"type": "object",
+			"properties": {
+				"gwp_uncertainty_adjusted_a1a2a3_traci21": { "type": ["number", "null"] },
+				"gwp_uncertainty_adjusted_a1a2a3_ar5": { "type": ["number", "null"] },
+				"category": { "type": ["string", "null"] },
+				"manufacturer_specific": { "type": ["boolean", "null"] },
+				"plant_specific": { "type": ["boolean", "null"] },
+				"product_specific": { "type": ["boolean", "null"] },
+				"batch_specific": { "type": ["boolean", "null"] },
+				"supply_chain_specificity": { "type": ["number", "null"] }
+			}
+		},
+		"ref": { "type": ["string", "null"] },
+		"manufacturer": { "$ref": "#/$defs/Org" },
+		"plants": {
+			"type": "array",
+			"maxItems": 3,
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": { "type": ["string", "null"] },
+					"name": { "type": ["string", "null"] }
+				}
+			}
+		},
+		"program_operator": {
+			"type": "object",
+			"properties": {
+				"web_domain": { "type": ["string", "null"] },
+				"name": { "type": ["string", "null"] },
+				"alt_names": { "type": "array", "maxItems": 2, "items": { "type": "string" } },
+				"ref": { "type": ["string", "null"] }
+			}
+		},
+		"third_party_verifier": { "$ref": "#/$defs/Org" },
+		"epd_developer": { "$ref": "#/$defs/Org" },
+		"pcr": {
+			"type": "object",
+			"properties": {
+				"id": { "type": ["string", "null"] },
+				"issuer_doc_id": { "type": ["string", "null"] },
+				"name": { "type": ["string", "null"] },
+				"short_name": { "type": ["string", "null"] },
+				"version": { "type": ["string", "null"] },
+				"date_of_issue": { "type": ["string", "null"] },
+				"valid_until": { "type": ["string", "null"] },
+				"doc": { "type": ["string", "null"] },
+				"status": { "type": ["string", "null"] },
+				"product_classes": { "$ref": "#/$defs/ProductClasses" },
+				"ref": { "type": ["string", "null"] }
+			}
+		},
+		"compliance": {
+			"type": "array",
+			"maxItems": 5,
+			"items": {
+				"type": "object",
+				"properties": {
+					"short_name": { "type": ["string", "null"] },
+					"name": { "type": ["string", "null"] },
+					"link": { "type": ["string", "null"] },
+					"ref": { "type": ["string", "null"] }
+				}
+			}
+		},
+		"attachments": {
+			"type": "object",
+			"properties": { "datasheet": { "type": ["string", "null"] } }
+		},
+		"includes": {
+			"type": "array",
+			"maxItems": 5,
+			"items": {
+				"type": "object",
+				"properties": {
+					"qty": { "type": ["number", "null"] },
+					"link": { "type": ["string", "null"] },
+					"gwp_fraction": { "type": ["number", "null"] },
+					"evidence_type": { "type": ["string", "null"] },
+					"citation": { "type": ["string", "null"] }
+				}
+			}
+		},
+		"impacts": {
+			"type": "object",
+			"properties": {
+				"TRACI2.1": {
+					"type": "object",
+					"properties": {
+						"gwp": { "$ref": "#/$defs/Metric" },
+						"odp": { "$ref": "#/$defs/Metric" },
+						"ap": { "$ref": "#/$defs/Metric" },
+						"ep": { "$ref": "#/$defs/Metric" },
+						"pocp": { "$ref": "#/$defs/Metric" }
+					}
+				}
+			}
+		},
+		"resource_uses": {
+			"type": "object",
+			"properties": {
+				"RPRe": { "$ref": "#/$defs/Metric" },
+				"RPRm": { "$ref": "#/$defs/Metric" },
+				"NRPRe": { "$ref": "#/$defs/Metric" },
+				"NRPRm": { "$ref": "#/$defs/Metric" },
+				"sm": { "$ref": "#/$defs/Metric" },
+				"rsf": { "$ref": "#/$defs/Metric" },
+				"nrsf": { "$ref": "#/$defs/Metric" },
+				"re": { "$ref": "#/$defs/Metric" },
+				"fw": { "$ref": "#/$defs/Metric" }
+			}
+		},
+		"output_flows": {
+			"type": "object",
+			"properties": {
+				"hwd": { "$ref": "#/$defs/Metric" },
+				"nhwd": { "$ref": "#/$defs/Metric" },
+				"hlrw": { "$ref": "#/$defs/Metric" },
+				"illrw": { "$ref": "#/$defs/Metric" },
+				"cru": { "$ref": "#/$defs/Metric" },
+				"mr": { "$ref": "#/$defs/Metric" },
+				"mer": { "$ref": "#/$defs/Metric" },
+				"ee": { "$ref": "#/$defs/Metric" },
+				"eh": { "$ref": "#/$defs/Metric" }
+			}
+		}
+	},
+	"required": ["product_name"]
+}

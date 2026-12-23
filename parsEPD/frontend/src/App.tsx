@@ -38,6 +38,7 @@ const modelLabels: Record<string, string> = {
 	"NVIDIA-Nemotron-3-Super-120B-A12B-FP8": "Nemotron (r-chat)",
 	"google/gemini-2.5-flash": "Gemini 2.5 Flash (Vertex)",
 	"anthropic/claude-opus-4-6": "Claude Opus 4.6 (Vertex)",
+	"google/google/gemini-2.5-pro": "Gemini 2.5 Pro Lite (Vertex)",
 };
 
 const status_text = {
