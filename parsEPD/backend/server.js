@@ -61,7 +61,14 @@ const callVertexGemini = async (model, messages, temperature, max_tokens) => {
 			"Content-Type": "application/json",
 			Authorization: `Bearer ${accessToken}`,
 		},
-		body: JSON.stringify({ model: vertexModel, messages, temperature, max_tokens, stream: true, response_format: { type: "json_object" } }),
+		body: JSON.stringify({
+			model: vertexModel,
+			messages,
+			temperature,
+			max_tokens,
+			stream: true,
+			response_format: { type: "json_object" },
+		}),
 	});
 	if (!res.ok) throw new Error(`vertex (gemini) error ${res.status}: ${await res.text()}`);
 	return res.json();
@@ -166,7 +173,15 @@ const streamRChat = async (model, messages, temperature, max_tokens, top_p, resp
 			"Content-Type": "application/json",
 			Authorization: `Bearer ${apiKey}`,
 		},
-		body: JSON.stringify({ model, messages, temperature, max_tokens, top_p, stream: true, ...(response_format && { response_format }) }),
+		body: JSON.stringify({
+			model,
+			messages,
+			temperature,
+			max_tokens,
+			top_p,
+			stream: true,
+			...(response_format && { response_format }),
+		}),
 	});
 	if (!upstream.ok) throw new Error(`RChat error ${upstream.status}: ${await upstream.text()}`);
 	await pipeOAIStream(upstream, clientRes);
@@ -188,7 +203,14 @@ const streamVertexGemini = async (model, messages, temperature, max_tokens, clie
 			"Content-Type": "application/json",
 			Authorization: `Bearer ${accessToken}`,
 		},
-		body: JSON.stringify({ model: vertexModel, messages, temperature, max_tokens, stream: true, response_format: { type: "json_object" } }),
+		body: JSON.stringify({
+			model: vertexModel,
+			messages,
+			temperature,
+			max_tokens,
+			stream: true,
+			response_format: { type: "json_object" },
+		}),
 	});
 	if (!upstream.ok) throw new Error(`vertex (gemini) error ${upstream.status}: ${await upstream.text()}`);
 	await pipeOAIStream(upstream, clientRes);
@@ -273,7 +295,7 @@ app.post("/chat/completions", async (req, res) => {
 			model,
 			messages,
 			temperature = 0,
-			max_tokens = 4096,
+			max_tokens = 5000,
 			top_p = 1,
 			backend = "rchat",
 			stream = true,
@@ -285,6 +307,9 @@ app.post("/chat/completions", async (req, res) => {
 			res.setHeader("Content-Type", "text/event-stream");
 			res.setHeader("Cache-Control", "no-cache");
 			res.setHeader("Connection", "keep-alive");
+			res.setHeader("X-Accel-Buffering", "no");
+
+			res.flushHeaders();
 
 			if (backend === "vertex") {
 				isClaudeModel(model)
@@ -311,6 +336,8 @@ app.post("/chat/completions", async (req, res) => {
 		if (!res.headersSent) {
 			res.status(500).json({ error: error.message });
 		} else {
+			// Stream already started — send an SSE error event so the client can surface it
+			res.write(`data: ${JSON.stringify({ error: error.message })}\n\n`);
 			res.end();
 		}
 	}

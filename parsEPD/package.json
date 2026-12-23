@@ -12,6 +12,12 @@
 		"frontend"
 	],
 	"devDependencies": {
+		"@types/node": "^26.1.0",
 		"concurrently": "^9.1.2"
+	},
+	"dependencies": {
+		"@google/genai": "^2.15.0",
+		"google-auth-library": "^10.9.1",
+		"pdf-parse": "^2.4.5"
 	}
 }

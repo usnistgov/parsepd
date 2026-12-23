@@ -18,7 +18,7 @@ export async function chatCompletion(opts: {
 		model,
 		messages,
 		temperature = 0,
-		max_tokens = 16384,
+		max_tokens = 10000,
 		top_p = 1,
 		backend = "generic",
 		backendUrl,
@@ -73,9 +73,12 @@ export async function chatCompletion(opts: {
 			if (data === "[DONE]") continue;
 			try {
 				const parsed = JSON.parse(data);
+				if (parsed.error) throw new Error(parsed.error);
 				const delta = parsed.choices?.[0]?.delta?.content;
 				if (delta) content += delta;
-			} catch {}
+			} catch (e: any) {
+				if (!(e instanceof SyntaxError)) throw e;
+			}
 		}
 	}
 

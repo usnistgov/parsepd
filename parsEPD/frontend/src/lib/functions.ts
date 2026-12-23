@@ -1,4 +1,5 @@
 import { jsonrepair } from "jsonrepair";
+import openEPDGenSchema from "../../../backend/openepd_generation_schema.json"; // lenient — generation
 import { chatCompletion } from "./llm";
 import openEPDSchema from "./openepd_validation_schema.json";
 import { epd_analysis_prompt, extraction_prompt_json_single } from "./prompts";
@@ -38,11 +39,7 @@ const callLLM = async (params: CallLLMParams, systemPrompts: string[], userPromp
 
 export const validateEPD = async (params: CallLLMParams, safeText: string) => {
 	console.log("Validating EPD...");
-	let reply = await callLLM(
-		{ ...params, response_format: { type: "json_object" } },
-		[epd_analysis_prompt],
-		safeText,
-	);
+	let reply = await callLLM({ ...params, response_format: { type: "json_object" } }, [epd_analysis_prompt], safeText);
 	return parseFirstObject(reply, "EPD analysis");
 };
 
@@ -74,10 +71,17 @@ const extractOneProduct = async (
 	target: { index: number; total: number; name?: string },
 ): Promise<any> => {
 	const reply = await callLLM(
-		{ ...params, response_format: { type: "json_schema", json_schema: { name: "openepd", strict: false, schema: openEPDSchema } } },
+		{
+			...params,
+			response_format: {
+				type: "json_schema",
+				json_schema: { name: "openepd", strict: true, schema: openEPDSchema },
+			},
+		},
 		[extraction_prompt_json_single(openEPDSchema, specs, target)],
 		`<epd_content>\n${safeText}\n</epd_content>`,
 	);
+	// console.log(extraction_prompt_json_single_nemotron(openEPDSchema, specs, target));
 	return parseFirstObject(reply, target.name ?? `product ${target.index}`);
 };
 

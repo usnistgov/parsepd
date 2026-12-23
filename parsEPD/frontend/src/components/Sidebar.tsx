@@ -27,6 +27,7 @@ const models = createListCollection({
 		{ label: "Nemotron (r-chat)", value: "NVIDIA-Nemotron-3-Super-120B-A12B-FP8", backend: "rchat" },
 		{ label: "Gemma 4 (r-chat)", value: "gemma-4-31B-it", backend: "rchat" },
 		{ label: "Gemini 2.5 Flash (Vertex)", value: "google/gemini-2.5-flash", backend: "vertex" },
+		{ label: "Gemini 2.5 Pro (Vertex)", value: "google/gemini-2.5-pro", backend: "vertex" },
 		// { label: "Claude Opus 4.6 (Vertex)", value: "anthropic/claude-opus-4-6", backend: "vertex" },
 	],
 });
